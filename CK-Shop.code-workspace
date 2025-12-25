@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"path": "C:/xampp/htdocs/CK-Shop"
+		},
+		{
+			"path": "C:/CK-Shop/admin"
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "CK-Shop"
+	}
+}
