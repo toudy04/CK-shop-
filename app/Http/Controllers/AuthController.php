@@ -59,7 +59,7 @@ class AuthController extends Controller
 
         Auth::login($user);
 
-        return redirect()->back() ->with('message', 'Tạo tài khoản thành công hãy đăng nhập');
+       return redirect()->route('admin.home');
     }
 
     // LOGOUT 
