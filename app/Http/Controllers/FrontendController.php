@@ -352,7 +352,7 @@ public function confirm_success(Request $request)
 
 public function check_login(Request $request)
 {
-    // Validate dữ liệu
+   
     $request->validate([
         'email' => 'required|email',
         'password' => 'required'
@@ -364,7 +364,6 @@ public function check_login(Request $request)
         return redirect()->route('admin.home');
     }
 
-    // Login thất bại
     return back()->withErrors([
         'email' => 'Email hoặc mật khẩu không đúng',
     ])->withInput();
