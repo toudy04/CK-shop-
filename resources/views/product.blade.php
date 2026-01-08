@@ -53,8 +53,7 @@
                     <span>Mô tả sản phẩm</span>
                     {!! $product->description !!}
                 </div>
-
-                {{-- FORM DUY NHẤT --}}
+                                
                 <form action="{{ route('product.action') }}" method="POST" class="product-form">
                     @csrf
 
