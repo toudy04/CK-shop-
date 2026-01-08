@@ -341,31 +341,4 @@ public function confirm_success(Request $request)
     }
 }
 
-
-
-
-//login
- public function show_login()
-{
-    return view('login');
-}
-
-public function check_login(Request $request)
-{
-   
-    $request->validate([
-        'email' => 'required|email',
-        'password' => 'required'
-    ]);
-
-    // Thử đăng nhập
-    if (Auth::attempt($request->only('email', 'password'))) {
-        $request->session()->regenerate();
-        return redirect()->route('admin.home');
-    }
-
-    return back()->withErrors([
-        'email' => 'Email hoặc mật khẩu không đúng',
-    ])->withInput();
- }
 }

@@ -1,9 +1,10 @@
 @include('parts.head')
  <link rel="stylesheet" href="{{asset('frontend/asset/css/login.css')}}">
+ 
 <div class="login-wrapper">
     <h2 class="login-title">ĐĂNG NHẬP ĐỂ TIẾP TỤC</h2>
-
-    <form action="{{ url('/login') }}" method="POST">
+    
+    <form action="{{ url('auth/login') }}" method="POST">
         @csrf
         <div class="form-group">
             <label>Email hoặc số điện thoại</label>
@@ -24,8 +25,9 @@
         </div>
 
         <div class="login-links">
-            <a href="#" class="register">Đăng ký ngay</a>
-            <a href="#" class="forgot">Quên mật khẩu? <strong>Nhấn vào đây</strong></a>
+           <a href="{{ url('auth/register') }}" class="register">Đăng ký ngay</a>
+
+            
         </div>
         <div class="remember-box">
             <label>

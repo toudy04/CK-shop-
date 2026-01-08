@@ -11,7 +11,12 @@
                 <li class="admin-content__icon--notify" number="5"><i class="fa-regular fa-message" ></i></li>
                 <li class="admin-content__user">
                     <img class="admin-content__user-avatar" src="{{asset('backend/asset/images/logo mobile.png')}}" alt="">
-                    <p class="admin-content__user-name">Ck <i class="fa-solid fa-filter"></i></p>
+                    <p class="admin-content__user-name">Ck </p>
+                    <form action="{{ url('/logout') }}" method="POST">
+                     @csrf
+                     <button type="submit">Đăng xuất</button>
+                    </form>
+
                 </li>
             </ul>
         </div>

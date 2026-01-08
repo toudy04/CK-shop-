@@ -50,7 +50,7 @@
                     <i class="fa-solid fa-magnifying-glass"></i>
                  </div>
                 <div class="header__cart">
-    <a href="/cart">
+        <a href="/cart">
         <i 
             class="fa-solid fa-basket-shopping"
             number="{{ session('cart') ? array_sum(session('cart')) : 0 }}"

@@ -5,11 +5,17 @@ use Illuminate\Support\Facades\Route;
 use  App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\FrontendController;
 use App\Http\Controllers\AddressController;
+use App\Http\Controllers\AuthController;
 
 
-//login
-Route::get('/login', [FrontendController::class, 'show_login'])->name('login');
-Route::post('/login', [FrontendController::class, 'check_login']);
+//auth
+Route::get('/auth/login', [AuthController::class, 'show_login'])->name('login');
+Route::post('/auth/login', [AuthController::class, 'check_login']);
+
+Route::get('/auth/register', [AuthController::class, 'show_register']);
+Route::post('/auth/register', [AuthController::class, 'register']);
+
+Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth');
 
 //admin
 Route::middleware(['auth', 'admin'])
