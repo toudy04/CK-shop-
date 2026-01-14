@@ -4,72 +4,73 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Hash;
-use App\Models\User;
+use App\Http\Requests\Auth\LoginRequest;
+use App\Http\Requests\Auth\RegisterRequest;
+use App\Services\AuthService;
 
 class AuthController extends Controller
 {
-    // LOGIN 
+    protected AuthService $authService;
+
+    public function __construct(AuthService $authService)
+    {
+        $this->authService = $authService;
+    }
+
+    // LOGIN VIEW
     public function show_login()
     {
-        return view('auth/login');
-    }
-
-    public function check_login(Request $request)
-    {
-        $request->validate([
-            'email' => 'required|email',
-            'password' => 'required'
-        ]);
-
-        $remember = $request->has('remember');
-
-        if (Auth::attempt(
-            $request->only('email', 'password'),
-            $remember
-        )) {
-            $request->session()->regenerate();
-            return redirect()->route('admin.home');
+        if (Auth::check()) {
+            return redirect()->route('home');
         }
 
-        return back()->withErrors([
-            'email' => 'Email hoặc mật khẩu không đúng',
-        ])->withInput();
+        return view('auth.login');
     }
 
-    // REGISTER 
+    // LOGIN HANDLE
+    public function check_login(LoginRequest $request)
+    {
+        $remember = $request->boolean('remember');
+
+        if ($this->authService->login($request->only('email', 'password'), $remember)) {
+            $request->session()->regenerate();
+
+            return redirect()->intended(route('home'));
+        }
+
+        return back()
+            ->withErrors(['email' => 'Email hoặc mật khẩu không đúng'])
+            ->withInput($request->only('email'));
+    }
+
+    // REGISTER VIEW
     public function show_register()
     {
-        return view('/auth/register');
+        if (Auth::check()) {
+            return redirect()->route('home');
+        }
+
+        return view('auth.register');
     }
 
-    public function register(Request $request)
+    // REGISTER HANDLE
+    public function register(RegisterRequest $request)
     {
-        $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|email|unique:users,email',
-            'password' => 'required|min:6|confirmed',
-        ]);
-
-        $user = User::create([
-            'name' => $request->name,
-            'email' => $request->email,
-            'password' => Hash::make($request->password),
-        ]);
+        $user = $this->authService->register($request->validated());
 
         Auth::login($user);
 
-       return redirect()->route('admin.home');
+        return redirect()->route('home');
     }
 
-    // LOGOUT 
+    // LOGOUT
     public function logout(Request $request)
     {
-        Auth::logout();
+        $this->authService->logout();
 
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect('/auth/login');
+        return redirect()->route('home');
     }
 }

@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\Support\Facades\Session;
 use  App\Http\Controllers\EmailNotification;
+use App\Models\Address;
 use Illuminate\Support\Facades\Auth;
 
 class FrontendController extends Controller
@@ -176,6 +177,15 @@ class FrontendController extends Controller
 
     return redirect()->back();
   }
+//select address
+public function checkout()
+{
+    $addresses = Address::where('user_id', Auth::id())
+        ->orderByDesc('is_default')
+        ->get();
+
+    return view('cart.checkout', compact('addresses'));
+}  
 //send cart
 public function send_cart(Request $request)
 {
@@ -206,7 +216,7 @@ public function send_cart(Request $request)
   Mail::to($order->email)->send(new TestMail($order));
     return redirect()->route('order.notice');
 }
-
+ 
 
  public function order_confirm(Request $request)
 {

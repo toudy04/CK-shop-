@@ -1,11 +1,11 @@
 @extends('main')
 @section('content')
      <!-- Cart Section -->
-    <section class="cart-section">     
-    <div class="container">
+<section class="cart-section">     
+ <div class="container">
             <h2 class="cart-section__title">Giỏ Hàng</h2>
        
-            <div class="cart-section__container">
+     <div class="cart-section__container">
                 <!-- Cart Table -->
                 <div class="cart-table">
                     <div class="cart-table__header">
@@ -45,8 +45,8 @@
          </div>
         <div class="cart-table__total"> {{ number_format($product->cart_total) }} <span>đ</span> </div>
         <a href="{{ url('/cart/delete/'.$product->id) }}"  class="cart-table__remove">  <i class="fa-solid fa-xmark"></i></a>
-    </div>
-   @endforeach
+     </div>
+     @endforeach
    
       <div class="cart-table__footer">
          <button type="submit" class="cart-table__continue-btn">Cập Nhật Giỏ Hàng</button>
@@ -56,14 +56,19 @@
               </div>
            </div>   
               @csrf
-    </form>         
+      </form>         
          </div>
         
                 <!-- Delivery Form -->
                 <div class="delivery-form">
                   <form action="/cart/send" method="POST">
                    @csrf  
-                    <h3 class="delivery-form__title">Thông Tin Giao Hàng</h3>
+                   <div class="delivery-form__title">
+                    <h3>Thông Tin Giao Hàng</h3>  
+                    
+                   </div>
+
+       
                         <div class="delivery-form__row">
                             <div class="delivery-form__group">
                                 <input type="text" class="delivery-form__input" placeholder="Tên" name="name" required>
@@ -109,5 +114,6 @@
                          </form>
                 </div>
         </div>
+   </div>    
     </section>
 @endsection

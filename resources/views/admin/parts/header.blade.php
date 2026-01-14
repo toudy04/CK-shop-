@@ -12,7 +12,7 @@
                 <li class="admin-content__user">
                     <img class="admin-content__user-avatar" src="{{asset('backend/asset/images/logo mobile.png')}}" alt="">
                     <p class="admin-content__user-name">Ck </p>
-                    <form action="{{ url('/logout') }}" method="POST">
+                    <form action="{{ route('logout') }}" method="POST">
                      @csrf
                      <button type="submit">Đăng xuất</button>
                     </form>

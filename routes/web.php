@@ -1,4 +1,6 @@
 <?php
+
+use App\Http\Controllers\AccountController;
 use App\Http\Controllers\Admin\UploadController;
 use App\Http\Controllers\Admin\OrderController;
 use Illuminate\Support\Facades\Route;
@@ -12,10 +14,26 @@ use App\Http\Controllers\AuthController;
 Route::get('/auth/login', [AuthController::class, 'show_login'])->name('login');
 Route::post('/auth/login', [AuthController::class, 'check_login']);
 
-Route::get('/auth/register', [AuthController::class, 'show_register']);
+Route::get('/auth/register', [AuthController::class, 'show_register'])->name('register');
 Route::post('/auth/register', [AuthController::class, 'register']);
 
-Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth');
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout')->middleware('auth');
+//account
+Route::prefix('account')->group(function(){
+    Route::get('/info',  [AccountController::class, 'index'])->name('account.info');
+    Route::get('/edit',  [AccountController::class, 'edit']);
+    Route::post('/edit', [AccountController::class, 'update'])->name('account.update');
+    Route::get('/orders', [AccountController::class, 'orders'])->name('orders');
+    Route::get('/orders/{id}', [AccountController::class, 'orderShow'])->name('orders.show');
+    Route::get('/change_password', [AccountController::class, 'showChangePassword'])->name('account.password'); 
+    Route::post('/change_password', [AccountController::class, 'ChangePassword'])->name('account.password.update'); 
+    Route::get('/address', [AccountController::class, 'addresses'])->name('address');
+    Route::get('/address/create', [AccountController::class, 'addressCreate'])->name('address.create');
+    Route::post('/address', [AccountController::class, 'addressStore'])->name('address.store');
+    Route::get('/address/{id}/edit', [AccountController::class, 'addressEdit'])->name('address.edit');
+    Route::put('/address/{id}', [AccountController::class, 'addressUpdate'])->name('address.update');
+    Route::delete('/address/{id}', [AccountController::class, 'addressDelete'])->name('address.delete');
+});
 
 //admin
 Route::middleware(['auth', 'admin'])

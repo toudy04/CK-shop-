@@ -23,10 +23,13 @@
         </thead>
         @php $total = 0; @endphp   
         @foreach ($products as $product)
-            @php
-                $price = $product->price_sale * $order_detail[$product->id];
-                $total += $price;
-            @endphp
+           @php
+        $quantity = $order_detail[$product->id];
+        $price =  $product->price_sale *  $quantity;
+        $total += $price;
+        @endphp
+
+            
             <tbody class="order-table__body">
                 <tr class="order-table__row">
                     <td class="order-table__cell">{{ $product->id }}</td>

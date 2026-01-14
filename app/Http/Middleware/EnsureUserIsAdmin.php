@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Middleware;
 
 use Closure;
@@ -10,11 +11,15 @@ class EnsureUserIsAdmin
 {
     public function handle(Request $request, Closure $next): Response
     {
-        if (Auth::check() && (Auth::user()->role) === 'admin') {
-            return $next($request);
+      
+        if (!Auth::check()) {
+            return redirect()->route('login');
         }
 
+        if (Auth::user()->role !== 'admin') {
+            abort(403, 'Bạn không có quyền truy cập');
+        }
 
-        abort(403, 'Bạn không có quyền truy cập');
+        return $next($request);
     }
 }
