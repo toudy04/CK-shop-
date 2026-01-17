@@ -1,11 +1,12 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Account;
 
-use App\Models\Address;
+use App\Http\Controllers\Controller;
+use App\Http\Requests\Account\ChangePasswordRequest;
+use App\Http\Requests\Account\UpdateProfileRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use App\Models\User;
 use App\Models\order;
 use App\Models\Product;
 use Illuminate\Support\Facades\Hash;
@@ -19,20 +20,15 @@ class AccountController extends Controller
     }
       
     public function edit(){
-        $user = Auth::user();
+      $user = Auth::user();
         
-        return view('account.edit', compact('user'));
+        return view('account.edit', compact('user')
+           );
     }
 
  
-    public function update(Request $request)
+    public function update(UpdateProfileRequest $request)
     {
-    $request->validate([
-        'name'    => 'required|string|max:255',
-        'email'   => 'required|email|unique:users,email,' . Auth::id(),
-        'address' => 'required|string|max:255',
-        'phone'   => 'required|string|max:10',
-    ]);
 
     Auth::user()->update($request->only([
         'name', 'email', 'address', 'phone'
@@ -40,8 +36,8 @@ class AccountController extends Controller
 
     return redirect()->route('account.info');
     }
-
-    public function orders()
+//order
+ public function orders()
    {
     $user = Auth::user();
 
@@ -68,12 +64,12 @@ class AccountController extends Controller
         ]);
 }
 
-
+//change password
    public function showChangePassword(){
     return view('account.change_password');
    }
 
-   public function changePassword(Request $request){
+   public function changePassword(ChangePasswordRequest $request){
      $user = Auth::user();
 
        
@@ -99,66 +95,7 @@ class AccountController extends Controller
             ->with('success', 'Đổi mật khẩu thành công!');
     }
 
-     public function addresses()
-   {
-    $addresses = Address::where('user_id', Auth::id())
-        ->get();
-
-    return view('account.address', compact('addresses'));
-    }
-    public function addressCreate()
-    {
-    return view('account.address_create');
-    }
-
-    public function addressStore(Request $request)
-   {
-    $data = $request->validate([
-        'name' => 'required',
-        'phone' => 'required',
-        'province' => 'required',
-        'district' => 'required',
-        'ward' => 'required',
-        'address' => 'required',
-    ]);
-
-    $data['user_id'] = Auth::id();
-
-    Address::create($data);
-
-    return redirect()->route('address');
-   }
-   public function addressEdit($id)
-{
-    $address = Address::where('id', $id)
-        ->where('user_id', Auth::id())
-        ->firstOrFail();
-
-    return view('account.address_edit', compact('address'));
-}
-   
-public function addressUpdate(Request $request, $id)
-{
-    $address = Address::where('id', $id)
-        ->where('user_id', Auth::id())
-        ->firstOrFail();
-
-    $address->update($request->only([
-        'name', 'phone', 'province', 'district', 'ward', 'address'
-    ]));
-
-    return redirect()->route('address');
-}
-   public function addressDelete($id)
-{
-    Address::where('id', $id)
-        ->where('user_id', Auth::id())
-        ->delete();
-
-    return back();
-}
-
-
+    
    }
    
 
